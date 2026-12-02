@@ -3913,6 +3913,11 @@ DNS
         6891 EDNS
         3490 IDNA
         4431 DLV DNSSEC
+unix和linux的发展过程
+    各种版本
+    各种组织 企业 社区
+    各种标准
+        posix xpg sus gnu
 IT领域战争
     编辑器之战
         vim emacs
@@ -4398,6 +4403,93 @@ MySQL 和 PostgreSQL
         向量数据库
             通过 sqlite-vss 扩展模块实现
     其实 mssql 也有全家桶，类似地 Oracle 和 db2 应该也有全家桶吧？
+数据库
+    1976之前的数据库是怎样的？
+    1976年 IBM研究人员发表的一篇论文《R系统:数据库关系理论》，这篇论文具有里程碑式的意义，它开了关系数据库软件发展之先河。
+    1977年 埃里森和两位伙伴合伙成立了一家软件公司，开发商用关系型数据库管理系统，他们将第一个产品命名为Oracle
+        Oracle Forms
+            类似于 PowerBuilder
+        Oracle APEX（Application Express，应用快速开发平台）
+            Oracle Forms 的现代化继任者
+    1984年 Sybase成立
+    1985年 姗姗来迟的IBM发布了自己的关系数据库DB2
+    1980年 Informix成立
+        1981年 Informix（INFORMation on unIX）发布。它包含了他们自己的Informer语言
+        1985年 Informix 推出 INFORMIX-SQL（ISQL）
+        2001年 ibm 收购 informix
+    1986年 Sybase为了避免自己落单，宣布与微软结为策略联盟，随后双方在数据库产品上进行了技术合作。
+        Sybase的数据库一般叫作Sybase SQL Server
+        Sybase现在流行使用的改进的SQL Server新版本Adaptive Server Enterprise,简称ASE.
+        sybase 是system database 的缩写 sy + base 。 好像很多人读作：赛被斯
+        1994年 Sybase 和 微软的合作瓦解，之后SQL Server就是指mssqlserver了
+        1994 年	Sybase 收购 Powersoft（PowerBuilder 的开发商）
+        1995 年	Powersoft 收购 SDP（PowerDesigner 的开发商），随后将 S-Designor 更名为 PowerDesigner，以与 PowerBuilder 品牌保持一致 
+        1997 年起	两个产品都以 Sybase 品牌发布
+        PowerBuilder 是应用开发工具，数据库相关的应用做起来很快
+        PowerBuilder 和 FoxPro 类似
+        PowerDesigner 是数据库设计工具
+        2010年5月12日，SAP宣布斥资58亿美元收购Sybase。
+    Firebird
+    PostgreSQL
+        1986年 项目启动 作为早期 Ingres 数据库的继任项目，当时定名为 POSTGRES（意为 Post-Ingres）
+        1989年6月 POSTGRES 首个外部版本
+        1994年 引入 SQL 支持
+        1996年 正式定名 PostgreSQL
+    MySQL 
+        1995年5月23日 内部首发
+        1996年10月 首个公开版本
+        1998年1月 支持 Windows 95 和 NT
+        ISAM (Indexed Sequential Access Method 索引顺序访问方法)
+    dbase
+        xBase
+        FoxBase
+        FoxPro
+        Visual FoxPro
+        F#
+
+        dbf
+        data base file
+
+        .dbf是一种特殊的文件格式，表示 数据库文件 ，
+        Foxbase,Dbase,Visual FoxPro等数据库处理系统所产生的数据库文件
+
+
+        DBF文件是八九十年代流行的经典文件数据库，
+        开始是dBase数据库的存储格式，
+        后来的FoxBase数据库兼容dBase，
+        再后面被微软收购，就有了大家比较熟悉的Virtual FoxPro。
+        现在已经很少见到使用DBF数据库的地方了，
+        我所知道的也就只有上海证券交易所的Level1行情发布还是以DBF文件的形式发布。
+
+        F# 和 FoxPro 没有直接的技术血缘关系
+        F# 和 FoxPro 名字里都有个 "F"，但除此之外几乎毫无关系。
+
+        Visual FoxPro 微软已经不更新了，最后的版本是 vfp9 sp2
+        FoxPro 被微软收购后就改名为 Visual FoxPro
+
+        dBase是第一个在个人电脑上被广泛使用的单机版数据库系统，在CP/M与DOS的时期，由Ashton-Tate公司所发表。
+        在1980年，它最初是出现在CP/M的软件，而后被移植到Apple II与IBM PC的DOS上。
+        在dBase III与dBase III Plus时，成为当时数据库市场的主流，
+        而后其他公司推出功能相近甚至是强化的产品，例如Clipper或FoxPro，它们被称为xBase。
+        然而在dBase IV的失败，使用者被迫寻找其他更稳定与安全的数据库。
+        而后在SQL与主从式架构的市场需求下，dBase快速从Microsoft Windows的软件市场上消失。
+
+        1991年9月，Borland为dBase和Interbase数据库软件而买下Ashton-Tate公司。
+        1994年，dBase 5的DOS版与Windows版发布；
+        但是随着Microsoft并购Fox Software公司以取得FoxPro版权，
+        原有dBase的市场逐渐被FoxPro所接收。
+
+        xBase数据库系统主要包括：
+        xBASE的代表dBASE系列，
+        Fox公司推出的Fox系列（包括FoxBASE和FoxPro），
+        Nantucket公司推出的Clipper数据库系统等。
+        它们使用同一种库文件结构，相同的语法结构和基本上兼容的语言，
+        因此将它们归为xBase类数据库系统。
+
+        dBase的系统包括核心数据库引擎、查询系统、表单引擎、与一个脚本编程语言
+
+        dBase 至今仍有更新，2019
+
 openbsd-inetd
     ```
     # 拉取镜像
@@ -6453,6 +6545,9 @@ wordpress
     wordpress studio
         wordpress 本地开发工具
         https://developer.wordpress.com/studio/
+    在 Cloudflare Workers 运行的 wordpress
+        https://github.com/hostlesswp/hostlesswp
+        https://hostlesswp.com/
     电商网站
         客户 customer
         产品 product
@@ -6465,9 +6560,27 @@ wordpress
         发票 invoice
         库存 inventory
         优惠券 coupon
-        营销 marketing
-        分销
         税 tax
+        营销 marketing
+        分销商 affiliate
+            联盟会员；推广伙伴
+            电商平台语境下，“分销商”常指不囤货、只负责转发推广并赚取佣金的推广员（更接近联盟客 Affiliate）
+            当前市场法规只允许最多三级分销
+            商户->一级分销商->二级分销商->三级分销商->用户
+            一般情况下，直接触达消费者的分销商层级所获得的分佣比例最大，层级越高所获取的佣金比例越低
+        分销商 distributor
+            从制造商买入商品，卖给下一个 分销商/经销商/转售商
+            分销商 通常 强调 在 销售网络中靠近 制造商
+        经销商 dealer
+            从制造商/分销商买入商品，卖给下一个 分销商/经销商/转售商 或 卖给 最终消费者
+            分销商 通常 强调 在 销售网络中 获得 制造商的授权
+        转售商 reseller
+            约等于 distributor
+        零售商 retailer
+            面向最终消费者的商家
+        制造商 manufacturer
+        供应商 supplier
+        代理商
         商家 vendor
         员工 staff
         SPU（Standard Product Unit，标准产品单元）是产品系列或型号的统一标识
@@ -6533,6 +6646,19 @@ wordpress
         P社四萌
             十字军之王 欧陆风云 维多利亚 钢铁雄心 群星
         有哪些和 金融 投资 相关的游戏？
+            《想成为股票交易大师》
+            《蚂蚁模拟器》 (ANT SIMULATOR)
+            《SELF MADE: Investment Life Sim》
+            《Capitalize》
+            《Trade the Crash》
+            《Wall Street Raider》
+            《Insider Trading》
+            Stock Exchange Game
+            The Invisible Hand
+            东京股神STONKS-9800
+            Stakeholder Game
+            This Grand Life 2 (这宏伟的人生2)
+            Timeflow
         有哪些和 电工 计算机 相关的游戏？
     小时候玩过的游戏
         碧海银沙
@@ -6903,6 +7029,12 @@ erp
         基础功能免费，源代码不公开，可以自己开发插件
         现在似乎也不宣传这个，在推广 cloud 版
         大学时遇到过这个 erp
+    四大ERP系统
+        SAP、ORACLE、用友、金蝶
+        SAP（Systems, Applications, and Products in Data Processing） （中文常译为思爱普）
+            ABAP
+            ABAP（（Advanced Business Application Programming））是一种高级企业应用编程语言，起源于20世纪80年代。
+            经过不断的发展，现在的版本为ABAP/4，SAP R/3的应用程序就是用ABAP/4编写的。
 从ed到perl还有正则表达式
     qed ed ex vi vim grep sed awk perl
     qed
@@ -7364,7 +7496,7 @@ erp
     先国际化再本地化
         本地单一市场 -> 国际化 -> 其它地区的本地化
     需要关注的要点
-        文字 语言 时间/日期格式 星期从哪天开始 单位（货币，质量，体积，长度，温度） 人名顺序 地址格式 排序规则 数字格式 纸张大小 书写顺序 服装尺码 电器（插座，电压） 交通通行方向 法律 历法 宗教 文化
+        文字 语言 时间/日期格式 星期从哪天开始 单位（质量，体积，长度，温度） 货币 人名顺序 地址格式 排序规则 数字格式 纸张大小 电话号码格式 书写顺序 服装尺码 电器（插座，电压） 交通通行方向 法律 历法 宗教 文化
     最终目标都是为了满足不同市场的需求，提升用户体验和市场竞争力。
         https://www.w3.org/International/questions/qa-i18n
         https://blog.mozilla.org/l10n/2011/12/14/i18n-vs-l10n-whats-the-diff/
@@ -7410,18 +7542,20 @@ erp
         LC_*
             Locale Category
             区域 类别
-            LC_ADDRESS
-            LC_COLLATE
-            LC_CTYPE
-            LC_IDENTIFICATION
-            LC_MEASUREMENT
-            LC_MESSAGES
-            LC_MONETARY
-            LC_NAME
-            LC_NUMERIC
-            LC_PAPER
-            LC_TELEPHONE
-            LC_TIME
+            标准 POSIX 区域设置类别
+                LC_CTYPE 字符分类与大小写转换
+                LC_COLLATE 字符串排序与比较规则
+                LC_MESSAGES 系统提示与交互语言
+                LC_MONETARY 货币符号与金额格式
+                LC_NUMERIC 非货币数字格式
+                LC_TIME 日期与时间格式
+            GNU / glibc 扩展区域设置类别
+                LC_ADDRESS 邮政地址与地理信息格式
+                LC_IDENTIFICATION Locale 定义文件元数据
+                LC_MEASUREMENT 度量衡单位制 决定默认使用公制还是美制/英制
+                LC_NAME 个人姓名与称谓格式
+                LC_PAPER 纸张尺寸
+                LC_TELEPHONE 电话号码与国际区号格式
         LC_ALL
         LC_ALL 和 LANG 优先级的关系： LC_ALL > LC_* > LANG
             LANG     是优先级很低的一个变量，它指定所有与locale有关的变量的默认值
