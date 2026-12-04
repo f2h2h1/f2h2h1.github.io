@@ -1415,7 +1415,7 @@ vscode的使用技巧
         这项技术 或 这项技术中得某个功能 为什么会这样实现
             做了哪些取舍
             例如 apache 为什么选择了 多进程模型 ， nginx 为什么选择了 epoll
-    这个服务或产品背后的文档和标准
+    这个服务或产品背后的文档，协议，标准
         找到对应的文档
         找到对应的标准
         例如 nginx 的文档 和 http 的 rfc
@@ -5805,13 +5805,18 @@ nas
         语法
         词汇
             核心词汇 Swadesh list
-                100
-                207
-                35
-                40
-            基础英语 Basic English
-            General Service List
-            New General Service List
+                850 300 207 100 65 62 40 35
+            “语义元”（Semantic Primes）理论 65
+            极简英语（Minimal English） 300
+            基础英语 Basic English 850
+            General Service List GSL
+                GSL 是迈克尔·韦斯特(Michael West)于1953年发布的约2000词的列表
+                些词语被选用来表示英语最常见的词语
+            New General Service List NGSL
+                NGSL 是对 GSL 的更新
+                NGSL中的词汇代表了英语中对第二语言学习者最重要的高频词汇
+                尽管英语中有超过60万个单词,但《英语语言学报》中的2800个单词在阅读大多数通用英语文本
+                NGSL 好像也有好几个版本
             https://en.wikipedia.org/wiki/Word_list#English
             https://en.wikipedia.org/wiki/Most_common_words_in_English
         认证和考试
@@ -5832,6 +5837,7 @@ nas
                 ESOL
                     English for Speakers of Other Languages
                     其他语言使用者的英语
+        ASD-STE100 全称是 Simplified Technical English（简化技术英语）
     音标
         英语
             DJ KK 自然拼读
@@ -6060,10 +6066,17 @@ nas
     磁条卡，ic卡，sim卡
 电力
     单位
-        电流
-        电压
-        功率
-        电阻
+        电流 current（符号 I，单位安培 A）
+        电压 voltage（符号 V或U，单位伏特 V）
+        功率 power（符号 P，单位瓦特 W）
+        电阻 resistance（符号 R，单位欧姆 W）
+        功率 power
+        频率 frequency
+        电容 capacitance
+        电力
+            electric power 或 power
+            electricity 名词 侧重于日常生活中的“电、电能”（例如：停电 power outage / electricity cut，电费 electricity bill）。
+            electrical 形容词：当你想表达“电力的、电气的”来修饰名词时常用这个词
     电力从发电厂到用电设备的流程
         发电→升压→输电→降压→配电→进户→使用
         进户（电表→断路器（总闸）→漏电保护→断路器（分闸）→开关→插座）→使用（电器的插头→电器本体）
@@ -6102,6 +6115,19 @@ nas
             中压 (Medium Voltage)：\(6kV,10kV,20kV,35kV\)。用于城市配电。
             高压 (High Voltage)：\(110kV,220kV\)。用于区域电网传输。
             超高压/特高压 (UHV)：\(330kV,500kV,750kV,1000kV\)。用于长距离、大容量传输
+        家用电源
+            100-250
+        工业用电
+            380-415
+            工业用电好像是 民用电*√3
+                例如
+                    220*√3=381 标称 380
+                    230*√3=398 标称 400
+            民用设备好像可以允许电压 ±6%
+            工业设备好像可以允许电压 ±10%
+            所以多数情况下 220 230 380 400 都一样
+            现代条件下220确实比110更好
+        频率好像都是  50Hz 或 60Hz
         如何使用 万用表 测出 哪条是火线 哪条是零线 哪条是接地线？
     安全电压(Safety Voltage)
         36 以下，一些语境下 48 42 也算是安全电压
@@ -6607,6 +6633,8 @@ wordpress
         汽车的组成
         自动驾驶
             openpilot
+        如何保养
+        驾驶证的分类
     如何驾驶飞机
         固定翼
             执照的种类
