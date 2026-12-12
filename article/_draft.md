@@ -5654,6 +5654,17 @@ nas
     八雅
         女子八雅
         琴 棋 书 画 诗 酒 花 茶
+            酒
+                酒礼与酒德
+                行酒令
+                    • 雅令（考验学识）：如“飞花令”（说含有特定字眼的诗句）、对对子、作诗、讲典故或引经据典。接不上来的人就要罚酒，这要求参与者有极深的诗词储备和临场反应能力。
+                    • 通令（考验反应与技巧）：如投壶（把箭投进远处的酒壶里，考验眼力和准头）、射覆（猜盖子底下的物品，考验推理）、划拳或击鼓传花。
+                酿酒与品酒
+    四书五经六艺七俗八雅
+        七俗（开门七件事）
+            柴、米、油、盐、酱、醋、茶
+        七略
+            辑略、六艺略、诸子略、诗赋略、兵书略、数术略、方技略
 艺术
     视觉艺术
         游戏
@@ -6556,6 +6567,9 @@ wordpress
         am Amplitude Modulation 幅度调制
         fm Frequency Modulation 频率调制
         dr Digital Radio 数字广播
+        DAB Digital Audio Broadcasting 数字音频广播
+        DRM （Digital Radio Mondiale，世界数字广播） Mondiale 是一个发语词，世界的
+        DX “distance”的简写
     电视 television
         tele 远程的
         vision 视力
@@ -6566,6 +6580,7 @@ wordpress
             富士、朝日、TBS、TV TOKYO、NTV
         美国
             cnn、Fox News
+        半岛电视台
     OTT （Over The Top ）
     OTA（Over The Air）
     dvb（Digital Video Broadcast）
