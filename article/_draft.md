@@ -8112,7 +8112,7 @@ tar --xz -cf UrsaMinor-`date +%g%m%d%H%M`.tar.xz UrsaMinor
 感觉有很多想法，但没有时间实现
 
 
-数学 计算机 AI 金融 物理 符号/语言 政治/历史/宗教/民族 其它
+数学 计算机 AI 金融 物理/地理/天文 符号/语言 政治/历史/宗教/民族 其它
 
 不依赖 git 生成 articleList.json
 powershell 兼容 5.1
