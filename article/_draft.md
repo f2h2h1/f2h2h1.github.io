@@ -4426,6 +4426,18 @@ termux
             ssh -o ServerAliveInterval=60 -f -N -C -g -L 127.0.0.1:8022:127.0.0.1:8022 用户名@远程服务器地址
         4 在远程计算机里运行这句，这样就能通过外网连回手机的 termux 了
             ssh -o ServerAliveInterval=60  用户名@127.0.0.1 -p 8022
+    安卓中的虚拟机
+        虚拟linux
+            bochs
+            limbo
+            Local Desktop
+            Vectras VM
+        虚拟安卓
+            VineOS
+            NestBox
+    应用双开
+        Shelter Insular TwinSpace
+        BlackBox NestSpace MultiSpace
 虚拟化技术
     模拟器(emulator) 虚拟机(virtual machine) 容器(container) kvm docker k8s
     Namespace(命名空间, name space)
@@ -7895,6 +7907,7 @@ java
         api测试
             Postman
             Hoppscotch
+            bruno
         压力测试
             loadrunner
             jmeter
