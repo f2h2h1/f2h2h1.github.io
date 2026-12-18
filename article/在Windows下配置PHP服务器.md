@@ -819,6 +819,20 @@ redis-server.exe redis.windows.conf
 redis-server.exe redis.conf
 ```
 
+<!--
+redis-cli
+
+redis-cli.bat
+C:\Users\a\dev\Redis-7.0.14-Windows-x64\redis-cli.exe %*
+
+redis-cli
+"C:\Users\a\dev\Redis-7.0.14-Windows-x64\redis-cli.exe" $*
+
+redis-cli.ps1
+PowerShell -command "C:\Users\a\dev\Redis-7.0.14-Windows-x64\redis-cli.exe" $args
+
+-->
+
 ### php 的 redis 扩展
 
 下载 https://pecl.php.net/package/redis

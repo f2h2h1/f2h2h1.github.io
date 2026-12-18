@@ -2239,6 +2239,77 @@ https://experienceleague.adobe.com/docs/commerce-operations/configuration-guide/
 
 无法查看定时任务的组？
 
+--max-messages=<number>： 指定当前进程最多处理多少条消息后自动退出。
+    默认值为 0（不限制数量，常驻运行）。
+    在生产环境中，强烈建议设置一个上限（如 --max-messages=1000），配合进程守护工具重启，以防止 PHP 长期运行导致内存泄漏。
+--batch-size=<number>： 每次从队列中批量拉取多少条消息进行处理（取决于具体消费者是否支持批量消费）。
+--single-thread： 强制以单线程模式运行（防止同一台服务器上意外启动多个相同的消费者进程）。
+--area-code=<area>： 指定运行时的区域代码（如 adminhtml、frontend、crontab），某些依赖特定区域配置或模板的任务需要指定此项。
+
+
+“达到上限自动退出 + 守护进程自动重启”的组合，是 PHP 生态处理长驻队列防止内存泄漏的标准最佳实践。
+
+
+app/etc/env.php 中，关于队列的配置
+    'queue' => [ // 连接驱动与消费者行为
+        // 1. 指定默认驱动（db | amqp | stomp）
+        'default_connection' => 'amqp',
+
+        // 2. RabbitMQ 连接信息
+        'amqp' => [
+            'host' => '127.0.0.1',
+            'port' => '5672',
+            'user' => 'magento',
+            'password' => 'your_password',
+            'virtualhost' => '/',
+            'ssl' => false, // 如需 TLS 加密可传入 SSL 选项数组
+        ],
+
+        // 3. 队列为空时是否持续挂起等待（1=持续等待，0=无消息立即退出）
+        'consumers_wait_for_messages' => 1,
+
+        // 4. 仅当队列中有待处理消息时才允许 Cron 创建消费者进程（1=开启，0=关闭）
+        'only_spawn_when_message_available' => 1,
+    ],
+
+    'cron_consumers_runner' => [ // Cron 自动调度策略
+        'cron_run' => true,
+        'max_messages' => 10000,
+        'consumers' => [
+            'exportProcessor',
+        ],
+        'multiple_processes' => [
+            // 'async.operations.all' => 2, // 仅在使用 AMQP/STOMP 时推荐开启
+        ],
+    ],
+
+
+可以一部分队列用 cron
+一部分队列用 守护进程启动（例如 Supervisor systemd ）
+    Supervisor 或 systemd 的配置文件要怎么写？
+
+cron 是如何启动队列的
+    cron 通过 php bin/magento cron:run 或 php bin/magento cron:run --group=consumers 触发 consumers_runner 任务
+    consumers_runner 判断 app/etc/env.php 中的 配置
+    拉起队列消费者（queue:consumers:start）进程
+        /usr/bin/php /var/www/magento2/bin/magento queue:consumers:start <consumer_name> --max-messages=10000 --single-thread >/dev/null 2>&1 &
+        如果 multiple_processes 有设置，则可以拉起多个 消费者进程
+        consumers_runner是通过 pid 判断 同一个消费者有多少个进程在同时运行（所以，windows 用不了这个配置）
+            如果发现当前只有 1 个进程在跑（另外 2 个处理完 --max-messages 退出了），Cron 就会精准补齐差额，只新拉起 2 个进程，确保总进程数始终维持在 3 个。
+    拉起队列消费者进程后，定时任务就结束了，队列消费者进程不会阻塞定时任务
+
+
+
+使用 Windows 任务计划程序 + 互斥锁（无第三方软件方案）
+如果服务器不允许安装第三方工具，可以使用 Windows 自带的任务计划程序（Task Scheduler），利用其内置的“防止多实例运行”功能替代 PID 检测：
+1. 创建任务： 打开“任务计划程序” -> 点击“创建任务”。
+2. 设置触发器： 设为“按预定计划”，每 1 分钟重复一次（无限期）。
+3. 设置操作： 启动程序 C:\php\php.exe，参数填 bin/magento queue:consumers:start codegeneratorProcessor --max-messages=1000，起始于填写 Magento 根目录。
+4. 开启防重复锁（核心）： 切换到 “设置” 选项卡，在底部找到 “如果任务已经在运行，则以下规则适用”，选择 请勿启动新实例（Do not start a new instance）。
+    原理： Windows 任务计划程序会在内核层面追踪它自己拉起的进程句柄，只要上一个 php.exe 还没退出，下一分钟触发时就会直接跳过，完美替代了 Linux 下的 PID 文件检测。
+
+
+
 
 consumers
 消费者
@@ -2246,6 +2317,15 @@ consumers
 
 vendor\magento\module-message-queue\etc\crontab.xml
 vendor\magento\module-message-queue\etc\cron_groups.xml
+Magento\MessageQueue\Model\Cron\ConsumersRunner
+vendor/magento/module-message-queue/Model/Cron/ConsumersRunner.php
+vendor/magento/module-message-queue/etc/di.xml
+vendor/magento/module-cron/etc/di.xml
+    vendor/magento/framework/Shell.php
+        Magento\Framework\ShellInterface -> Magento\Framework\Shell 这个是默认映射规则？
+    vendor/magento/framework/Shell/CommandRendererBackground.php
+        Magento\Framework\Shell\CommandRendererInterface -> Magento\Framework\Shell\CommandRendererBackground
+
 
 这是通过 cron 来运行 队列
 php bin/magento cron:run --group=consumers
@@ -2254,6 +2334,30 @@ php bin/magento cron:run --group=consumers
 php -r "while(true){exec('php bin/magento cron:run --group=default');sleep(1);}"
 php -r "while(true){exec('php bin/magento cron:run --group=index');sleep(10);}"
 php -r "while(true){exec('php bin/magento cron:run --group=consumers');sleep(5);}"
+
+
+这种写法是有效果的
+nohup sh -c 'while true; do php bin/magento queue:consumers:start codegeneratorProcessor --max-messages=1000 >> var/log/consumer_codegenerator.log 2>&1; sleep 2; done' >/dev/null 2>&1 &
+
+这种写法的缺点
+    1 外层 sh 进程无保活机制： 这条命令的本质是一个在后台运行的 Shell 死循环。如果因为操作系统内存吃紧（触发 Linux OOM Killer 杀进程）、宿主机重启，或者有人误操作 kill 掉了这个 sh 进程，整个死循环就会彻底终止，没有任何机制能把它重新拉起来。
+    2 用 kill 外层 sh ，可能会导致 queue:consumers:start 进程编程 孤儿进程
+    3  缺乏“优雅停机（Graceful Shutdown）”机制
+    4 日志文件无限膨胀，没有自动切割（Log Rotation）
+    5 故障死循环与资源耗尽（无熔断退避）
+        对比 Supervisor： Supervisor 具备 startretries（最大重试次数）和失败状态熔断（FATAL），连续启动失败后会自动停止重试，保护系统资源。
+    6 无法防止重复启动（无并发锁）
+        手抖多开风险： 如果你忘记了后台是否已经跑了这条命令，或者另一个运维同事不知道你已经启动过，再次执行一遍完全相同的命令，
+        系统会毫无阻拦地启动第二套 while true 循环。
+    7 可观测性极差（运维盲盒）
+        很难观察到 队列的状态 和 运行时间
+所以最好还是用 cron 或 守护进程 来运行队列
+
+
+ps -elf
+
+查看 ppid 是 3138 的记录
+ps -elf | awk '$3 == 3138
 
 
 

@@ -5014,10 +5014,10 @@ windows在没有管理员权限的前提下
             光盘 optical disc
                 cd dvd 蓝光
         磁性
-            磁盘 disk
+            磁盘 disk / Magnetic disk
                 硬盘 hard disk
-                软盘 soft disk
-            磁带 tape
+                软盘 soft disk / floppy Disk
+            磁带 tape / Magnetic tape
             磁条 Magnetic Stripe
             磁鼓 Magnetic Drum
             磁芯 Magnetic Core
@@ -5301,7 +5301,7 @@ nas
         用途
             衣 食 住 行 医疗 教育 能源 工具
             肥皂 洗发水 牙粉/牙膏 洗洁精 洗衣粉/洗衣液
-            煤炭，焦炭，木炭、竹炭、硝石（硝酸钾）、硫磺
+            煤炭，焦炭，木炭、竹炭、硝石（硝酸钾）、硫磺 草木灰 卤碱（盐卤，又称卤水）
             风箱 鼓风器 高炉
             笔 墨 纸 砚
             墨水的主要原料是 煤烟 明胶
