@@ -4138,17 +4138,17 @@ $cacheManager->clean();
     启用 cache ，
         修改 env.php 才可以实现默认启用缓存
             在 cache_types 数组里加上
-                'TYPE_IDENTIFIER' => 1
+                '<cache-type-id>' => 1
         或 用命令
-            php bin/magento cache:enable TYPE_IDENTIFIER
+            php bin/magento cache:enable cache-type-id
                 运行命令后， env.php 里的注释会被删掉
         env.php 大概改成这样
         'cache' => [
             ...
             'frontend' => [
                 ...
-                'TYPE_IDENTIFIER' => [
-                    'backend' => 'Magento\\Framework\\Cache\\Backend\\Redis',
+                '<frontend-id>' => [
+                    'backend' => '<backend-type>',
                     'backend_options' => [
                         'server' => 'localhost',
                         'port' => '6379',
@@ -4160,16 +4160,23 @@ $cacheManager->clean();
             ],
             ...
             'type' => [
-                'TYPE_IDENTIFIER' => ['frontend' => 'TYPE_IDENTIFIER'],
+                '<cache-type-id>' => ['frontend' => '<frontend-id>'],
             ],
         ]
         ...
         'cache_types' => [
             ...
-            'TYPE_IDENTIFIER' => 1
+            '<cache-type-id>' => 1
             ...
         ],
 
+<cache-type-id> 要和 类的 TYPE_IDENTIFIER 一致
+    全部小写，单词用 _ 分隔
+<frontend-id> 似乎没有要求，一般是 <cache-type-id>+_frontend
+<backend-type> 是类名，一般填
+    Magento\\Framework\\Cache\\Backend\\Redis
+    或
+    Cm_Cache_Backend_Redis
 
     参考
         https://experienceleague.adobe.com/zh-hans/docs/commerce-operations/implementation-playbook/best-practices/planning/redis-service-configuration

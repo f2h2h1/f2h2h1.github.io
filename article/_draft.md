@@ -427,7 +427,36 @@
                 2010年代，基于大规模的敏捷框架（Scaled Agile Framework, SAFe）
                 2010年代，大规模Scrum（Large-Scale Scrum, LeSS）
         编程范式
-        设计模式
+        设计模式(Design pattern)
+            GOF(Gang of Four)
+                设计模式（Design Pattern）是前辈们对代码开发经验的总结，
+                它不是语法规定，是解决特定问题的一系列思想，是面向对象设计原则的具象化实现，
+                是解决 “需求变更” 与 “系统复杂度” 矛盾的方案并非孤立的 “代码模板”，而是 “高内聚、低耦合” 思想的落地工具。
+                其核心价值在于提升代码的可复用性、可维护性、可读性、稳健性及安全性。
+
+                1994 年，GoF（Gang of Four：Erich Gamma、Richard Helm、Ralph Johnson、John Vlissides）合著的
+                《Design Patterns - Elements of Reusable Object-Oriented Software》（中文译名《设计模式 - 可复用的面向对象软件元素》）出版，
+                收录 23 种经典设计模式，奠定该领域的行业标准，即 “GoF 设计模式”。
+            核心思想
+                对接口编程，而非对实现编程
+                优先使用对象组合，而非继承
+            七大设计原则
+                SOLID
+                    单一职责 SRP
+                    开闭原则 OCP
+                    里氏代换 LSP
+                    接口隔离 ISP
+                    依赖倒置 DIP
+                迪米特法则（最少知识原则 LoD）
+                合成复用原则（CRP）：
+                    强调组合/聚合优于继承
+                SOLID 主要由 Robert C. Martin（Uncle Bob）在 1990s–2000s 推广，其中开闭原则最早可追溯到 Bertrand Meyer
+                迪米特法则 源自 1980 年代末东北大学的 Law of Demeter 项目
+                合成复用原则 似乎是 简中网自己总结的
+                把 设计模式 和 七原则 合起来描述 据说是来自 阎宏2002年的《Java与模式》
+            创建型模式（Creational Patterns）
+            结构型模式（Structural Patterns）
+            行为型模式（Behavioral Patterns）
         mvc/mvvm/mvp/mvi
             控制器（Controller）
             模型（Model）
@@ -2272,7 +2301,9 @@ git的一般使用指南
     框架的各个部分都用了哪些设计模式
         观察者模式（Observer Pattern）
             就是 事件 和 监听器
-        装饰器模式（Decorator Pattern）/拦截模式（Intercepting Pattern）
+        装饰器模式（Decorator Pattern）
+            magento2 中的 cache
+        拦截模式（Intercepting Pattern）
             解释 magento2 中的 plugin
         DIP/IoC/DI/Service Locator
             似乎不属于 传统的设计模式
@@ -4584,7 +4615,7 @@ termux
         windows 版的 Docker Desktop 通常用 wsl2 或 Hyper-V 作为后端
         官方并不推荐在 wsl2 里安装 docker ，而是直接在宿主系统安装 Docker Desktop 然后用 wsl2 作为后端
         安装完 Docker Desktop 就能直接使用 docker 和 docker-compose 命令了，但对应的 wsl2 实例要保持启用
-    qemu
+    qemu (Quick Emulator 快速的模拟器)
         qemu 的官网
             https://www.qemu.org/
         下载 qemu
