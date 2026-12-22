@@ -3387,7 +3387,8 @@ store -> store view
     is_active
 
 store view 是根据 store 表中的 code 区分的
-
+一般语境下的 store code 是指 store 表中的 code
+一般语境下的 store id 是指 store 表中的 store_id
 
 scope 字段表示配置项的作用域类型，它是一个字符串，有三种可能的取值： 
     default   
@@ -3414,6 +3415,34 @@ Magento 在读取配置时，会按照以下优先级顺序查找（从高到低
 
 scope 决定“在哪一级生效”
 scope_id 决定“具体是哪一个”
+
+
+这几个词汇，在文档里也很混乱。。。
+store
+store group
+store view
+
+
+store参数的优先级，这个是决定 store view 的
+web
+    URL 路径 > GET 参数（___store）> Cookie（store）
+GraphQL
+    Header（Store）
+rest
+    URL 路径 > Header（Store）
+
+还有一个服务端的环境变量 MAGE_RUN_CODE
+
+在 Magento 2 的 Web 前端路径中加入 Store Code，
+核心方法是通过后台配置开启一个原生选项。
+这是 Magento 2 的标准做法，操作路径如下：
+    登录 Magento 后台。
+    导航至 Stores > Settings > Configuration。
+    在左侧面板中，展开 General，然后选择 Web。
+    展开 Url Options 部分。
+    找到 Add Store Code to Urls 字段。
+
+
 
 content
     elements

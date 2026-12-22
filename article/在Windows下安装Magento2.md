@@ -731,9 +731,51 @@ magento 相关的博客
 
 各种安装环境
     操作系统
-    原生或docker
+        windows
+            原生的
+            wsl2
+            docker desktop
+            在 wsl2 里的 docker
+        linux  
+            原生的
+            docker
+            Google Cloud Shell
+    http
+        apache
+            cgi
+            mod
+            fastcgi
+        nginx
+        Built-in web server
     需要的组件
     需要的插件
+    状态
+        没有代码，没有数据库
+        有代码，没有数据库
+        有代码，有数据库
+    如何替换全文搜索引擎？
+    Elasticsearch 和 OpenSearch
+    mysql 和 MariaDB
+    redis 和 Valkey
+    队列
+        RabbitMQ
+        ActiveMQ Artemis 从4.4开始支持
+    需要安装的版本
+        242 243 244 245 246 247 248 249 2410
+再写一个脚本，根据已知条件，自动生成安装脚本（dockerfile，docker-compose.yml，init.sh）
+
+系统里至少需要这几个命令
+git
+bash
+gzip
+php
+sed
+tar
+patch
+系统里必须要有 openssl
+
+
+
 
 通过 alias 设置当前命令行里的 php 版本
 alias php="/c/Users/a/dev/php-7.4.29-Win32-vc15-x64/php.exe"; \

@@ -2555,11 +2555,11 @@ php 如何实现并发（在不新增拓展的前提下，各种版本要怎么�
             公司内网的域管理
             其它信息系统的关联
                 email
-                oa
-                hrm
-                erp
-                itam
-                crm
+                oa   办公自动化（Office Automation）
+                hrm  人力资源管理（Human Resource Management）
+                erp  企业资源计划（Enterprise Resource Planning）
+                itam IT 资产管理（IT Asset Management）
+                crm  客户关系管理（Customer Relationship Management）
         邮箱
             自建邮箱服务
             企业邮箱
@@ -2663,7 +2663,6 @@ php 如何实现并发（在不新增拓展的前提下，各种版本要怎么�
         AI相关
         软著/等保 等一系列相关的 证书/资质
 magento2 配置 paypal
-数据结构和算法的学习笔记
 
 网站性能优化的一般思路
     第一步是要寻找可以优化的地方，这一步可以参考 如何发现问题
@@ -4691,6 +4690,21 @@ termux
         https://bellard.org/jslinux/
         https://github.com/leaningtech/webvm/
         但大多都无法直接联网
+旧时代的操作系统
+    桌面/服务器
+    手机/pda
+旧时代的CPU
+    cpu指令集和架构
+    一块芯片的制作流程是怎样的
+        设计
+        制作
+            工具
+                光刻机 净室 膜
+            原料
+                砂 多晶硅 单晶硅 硅棒 晶圆片
+        封测
+各种移动设备的名称
+
 垃圾回收
     什么是垃圾
     为什么要进行垃圾回收
@@ -6910,6 +6924,14 @@ erp
             Open Object = 开放对象：这其实是技术遗产——OpenERP 底层的 Python 开发框架就叫 OpenObject Framework（那套 ORM + 模块化的对象体系）
         在 2014 年的官方更名博客中，团队提到他们研究了全球顶尖公司的名字，发现很多都含有字母 O（比如 Google、Yahoo 等），于是干脆选了一个一口气塞了三个 O 的名字
         2014 年的官方新闻稿明确写道：这个名字完全不包含 'ERP'，以摆脱“ERP”。产品早已超越 ERP（建站、电商、POS、营销自动化都不是 ERP），名字不能再画地为牢
+            POS 是 Point of Sale（销售点 / 销售时点情报系统）的缩写，指线下实体门店完成交易结账、记录销售数据并同步库存的软硬件系统
+    odoo根据功能的不同分为
+        企业版 (Community Edition)
+        社区版 (Enterprise Edition)
+    odoo根据部署方式的不同分为
+        On-premise 就是自己本地部署
+        odoo.sh 就是上传代码到 odoo 的服务器部署 是 paas
+        odoo online 就是完全使用 odoo 提供的服务 是 saas
     2BizBox
         2BizBox（现也称途必云）是一款面向中小企业的ERP
         基于java
