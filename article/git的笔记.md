@@ -311,6 +311,9 @@ git stash clear
     - 服务端 hook
 
 
+还要再记录一下 git 对换行符的处理？
+
+
 pre-commit
 ```bash
 #!/bin/bash
@@ -1261,7 +1264,7 @@ exit 1;
 
 ```
 
-
+一个php脚本，批量检测当前还有哪些模型可用
 ```php
 <?php
 
@@ -1269,8 +1272,16 @@ declare(strict_types=1);
 
 /*
 
-curl --proxy http://proxy:8080 https://llmurl \
-  -H "x-api-key: x-api-key"
+curl --proxy http://proxy:8080 https://llmurl/models \
+  -H "x-api-key: "
+
+用 json 的 mode 字段判断模型类型会不会更准确？
+    不存在 mode 或 mode 为 chat 时？
+
+如果 curl 中 不设置 proxy ，就要在命令行列里设置 proxy
+export http_proxy=http://proxy:8080; \
+            export HTTPS_PROXY=http://proxy:8080; \
+            export ALL_PROXY=socks5h://proxy:8080
 
 */
 
@@ -1278,7 +1289,8 @@ curl --proxy http://proxy:8080 https://llmurl \
 $url = '';
 $proxy = '';
 $apiKey = '';
-
+$CURLOPT_CONNECTTIMEOUT = 5;
+$CURLOPT_TIMEOUT = 15;
 
 $modelList = [];
 $ch = curl_init($url . '/models');
@@ -1291,6 +1303,9 @@ curl_setopt_array($ch, [
     ],
     CURLOPT_SSL_VERIFYPEER => false,
     CURLOPT_SSL_VERIFYHOST => false,
+
+    CURLOPT_CONNECTTIMEOUT => $CURLOPT_CONNECTTIMEOUT,
+    CURLOPT_TIMEOUT        => $CURLOPT_TIMEOUT,
 ]);
 if (!empty($proxy)) {
     curl_setopt($ch, CURLOPT_PROXY, $proxy);
@@ -1334,17 +1349,37 @@ if ($response === false) {
 // print_r($modelList);
 // echo PHP_EOL;
 // exit;
-
+$excludedList = [
+    // 模型前缀
+    'image', // 图片模型
+    'img', // 图片模型
+    'video', // 视频模型
+    'embedding', // 嵌入模型
+    'decision', // 决策模型
+    'speech', // 语音生成
+    // 特定模型名
+    'veo',
+    'banana',
+    'lyria',
+    'happyhorse',
+    'happywan',
+    'seedream',
+    'seedance',
+];
+$regexExcluded = '/' . join('|', $excludedList) . '/i';
 $removedArray  = [];
 $filteredArray = [];
 foreach ($modelList as $key => $item) {
-    if (preg_match('/image|img/i', $item)) {
+    if (preg_match($regexExcluded, $item)) {
         $removedArray[] = $item;
     } else {
         $filteredArray[] = $item;
     }
 }
 
+echo PHP_EOL;
+echo 'regexExcluded ' . $regexExcluded . ' ' . PHP_EOL;
+echo PHP_EOL;
 echo 'ignored model' . PHP_EOL;
 print_r($removedArray);
 echo PHP_EOL;
@@ -1397,6 +1432,9 @@ foreach ($modelList as $model) {
 
         CURLOPT_SSL_VERIFYPEER => false,
         CURLOPT_SSL_VERIFYHOST => false,
+
+        CURLOPT_CONNECTTIMEOUT => $CURLOPT_CONNECTTIMEOUT,
+        CURLOPT_TIMEOUT        => $CURLOPT_TIMEOUT,
     ]);
     if (!empty($proxy)) {
         curl_setopt($ch, CURLOPT_PROXY, $proxy);
@@ -1442,6 +1480,42 @@ print_r($failList);
 echo PHP_EOL;
 echo 'SUCCESS' . PHP_EOL;
 print_r($successList);
+echo PHP_EOL;
+print_r(array_column($successList, 0));
+
+
+
+```
+
+
+使用 find 和 unix2dos/dos2unix 批量转换当前项目文件的换行符
+```
+
+unix2dos dos2unix
+
+startAtTimestamp=$(date +%s); \
+startAt=$(date -d @$startAtTimestamp +%FT%T%:z); \
+echo startAt: $startAt; \
+find . \
+  \( -path './.git' -o -path './.vscode' -o -path './vendor' -o -path './var' -o -path './generated' -o -path './pub/static' \) -prune \
+  -o \
+  -type f \
+  -exec grep -Iq . {} \; \
+  -exec unix2dos -q {} + ; \
+echo startAt: $startAt; \
+echo endAt: $endAt; \
+echo $hour $min $sec | awk '{printf("Runtime: %02d:%02d:%02d\n", $1, $2, $3)}'; \
+echo $startAtTimestamp $endAtTimestamp | awk '{printf("Runtime: %d\n", $2-$1)}'
+
+find 参数解释
+    起始目录
+    筛选的条件
+        忽略的目录
+        逻辑 或
+        限定只筛选普通文件（排除目录 d、软链接 l、管道、设备文件等）
+    要执行的命令
+        利用 grep -I 跳过二进制文件，只匹配文本文件（空文件也会跳过）
+        批量传参给 unix2dos 执行转换，效率比逐个调用更高
 
 
 ```
